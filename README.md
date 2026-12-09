@@ -1,6 +1,8 @@
 # Examen final de Seguridad de Redes · SNMPv2c y SNMPv3
 
-**Video de la práctica:** https://youtu.be/935yCs64guw
+**[Video de la práctica y demostraciones en vivo](https://youtu.be/935yCs64guw)**
+
+El video muestra en vivo el ataque, desde el descubrimiento de la comunidad SNMPv2c hasta el cambio del nombre del router en la consola. También incluye la comprobación posterior a la mitigación, con la repetición del intento de escritura y la consulta exitosa de Ubuntu por SNMPv3.
 
 **Adrian Magallanes Feliz · Matrícula 2025-2139 · ITLA**
 
@@ -63,6 +65,8 @@ Las capturas originales muestran el tráfico antes y después de la mitigación.
 **Ataque · Modificación del nombre del router**
 
 La prueba desde Kali modificó el objeto `sysName.0`. La respuesta de R1 devolvió el valor de prueba. La comunidad y el contenido se podían leer en el tráfico SNMPv2c.
+
+La demostración completa del ataque y su efecto en el router se ven en el [video de la práctica](https://youtu.be/935yCs64guw).
 
 ![Reconstrucción de la solicitud de escritura y su respuesta](imagenes/02-ataque.svg)
 
