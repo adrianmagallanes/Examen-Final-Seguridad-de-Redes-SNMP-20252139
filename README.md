@@ -117,4 +117,4 @@ show access-lists SNMP-ADMIN-LAB
 - [Configuración documentada del switch](configuraciones/SW-ADRIAN-2139.cfg)
 - [Imágenes de evidencia](imagenes/)
 
-Las configuraciones recogen los ajustes de la práctica. El archivo de R1 usa marcadores para las claves SNMPv3. Las verificaciones se ejecutaron manualmente desde las consolas.
+Los archivos `.cfg` reconstruyen la configuración final del laboratorio a partir de las evidencias y la topología documentada. Para aplicarlos, entra en `configure terminal` en cada equipo. En R1, sustituye los marcadores por tus claves SNMPv3 antes de pegar el bloque. Después de verificar la conectividad y SNMPv3, guarda con `copy running-config startup-config`.
