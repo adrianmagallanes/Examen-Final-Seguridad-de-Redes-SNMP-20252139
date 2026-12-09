@@ -1,6 +1,6 @@
 # Examen final de Seguridad de Redes · SNMPv2c y SNMPv3
 
-**Video de la práctica:** enlace pendiente de publicación.
+**Video de la práctica:** https://youtu.be/935yCs64guw
 
 **Adrian Magallanes Feliz · Matrícula 2025-2139 · ITLA**
 
