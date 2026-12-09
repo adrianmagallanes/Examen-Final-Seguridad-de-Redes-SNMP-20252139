@@ -28,6 +28,20 @@ La red `10.21.39.0/24` se deriva del 21 y el 39 de la matrícula. Los equipos se
 | Ubuntu Desktop · administrador | ens33 | `10.21.39.10/24` | Gi0/1 |
 | Kali Linux · estación de prueba | eth0 | `10.21.39.20/24` | Gi0/2 |
 
+### Direccionamiento y conectividad
+
+![Nombre de R1 y estado de Fa0/0](imagenes/router-interfaz.png)
+
+![Nombre del switch en la consola](imagenes/switch-hostname.png)
+
+![Dirección de Ubuntu en ens33](imagenes/ubuntu-ip.png)
+
+![Cuatro respuestas al ping desde Ubuntu](imagenes/ubuntu-ping.png)
+
+![Direcciones de eth0 en Kali](imagenes/kali-eth0.png)
+
+![Ping desde 10.21.39.20 al router](imagenes/kali-ping.png)
+
 ## Evidencia en Wireshark
 
 La captura se realizó en el enlace entre `Fa0/0` de R1 y `Gi0/0` del switch. Los números corresponden a la captura original.
@@ -40,11 +54,11 @@ La captura se realizó en el enlace entre `Fa0/0` de R1 y `Gi0/0` del switch. Lo
 
 ### Antes, ataque y después
 
-Las imágenes reconstruyen los campos observados en Wireshark a partir de la evidencia del laboratorio.
+Las capturas originales muestran el tráfico antes y después de la mitigación. El esquema de la escritura resume los campos de la solicitud y su respuesta.
 
 **Antes · Consulta de lectura por SNMPv2c**
 
-![Reconstrucción del paquete 87](imagenes/01-antes.svg)
+![Comunidad de lectura visible en el paquete 87](imagenes/snmpv2c.png)
 
 **Ataque · Modificación del nombre del router**
 
@@ -54,7 +68,7 @@ La prueba desde Kali modificó el objeto `sysName.0`. La respuesta de R1 devolvi
 
 **Después · Respuesta protegida por SNMPv3**
 
-![Reconstrucción del paquete 2425 con encryptedPDU](imagenes/03-despues.svg)
+![Respuesta cifrada del paquete 2425](imagenes/snmpv3.png)
 
 ## Mitigación
 
@@ -74,6 +88,12 @@ show snmp group
 show access-lists SNMP-ADMIN-LAB
 ```
 
+![Usuario adrian con SHA y AES-128](imagenes/usuario-snmpv3.png)
+
+![Retirada de la comunidad y ACL del administrador](imagenes/acl.png)
+
+![Guardado de la configuración con confirmación de IOS](imagenes/guardado.png)
+
 ## Resultados
 
 | Prueba | Resultado observado |
@@ -82,6 +102,12 @@ show access-lists SNMP-ADMIN-LAB
 | Consulta SNMPv2c desde Ubuntu tras retirar la comunidad de lectura | La consulta expiró. |
 | Consulta SNMPv3 desde Ubuntu | R1 devolvió `R1-ADRIAN-2139`. |
 | Consulta SNMPv3 de lectura desde Kali | La consulta expiró, con conectividad IP comprobada por ping. |
+
+![Consulta SNMPv2c tras retirar la comunidad](imagenes/timeout-v2c.png)
+
+![Respuesta SNMPv3 al administrador](imagenes/consulta-v3.png)
+
+![Tráfico SNMPv3 entre Kali y R1](imagenes/trafico-kali.png)
 
 **Herramientas:** GNS3, Cisco IOS, Ubuntu Desktop, Kali Linux, Net-SNMP y Wireshark.
 
